@@ -16,7 +16,7 @@ A modern, interactive, glassmorphic habit tracking dashboard built with Vanilla 
 - **Web Audio API** (Pure Generated Sound Synthesizer)
 
 ##  Live Demo
-[Click Here to Try the Live Application](https://habit-tracker-ochre-phi.vercel.app/)
+[Click Here to Try the Live Application](https://mennaalluhajwa-eng.github.io/FocusPulse-PRO/)
 
 ---
 Developed with ❤️ by **M.A.A**
