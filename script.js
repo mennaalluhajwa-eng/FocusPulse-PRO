@@ -507,11 +507,43 @@ const taskCategory = document.getElementById('task-category');
 const addTaskBtn = document.getElementById('add-task-btn');
 const taskListContainer = document.getElementById('task-list-container');
 
+const taskSearchInput = document.getElementById('task-search');
+const taskCategoryFilter = document.getElementById('filter-category');
+const taskStatusFilter = document.getElementById('filter-status');
+
 function renderTasks() {
     if (!taskListContainer) return;
-    taskListContainer.innerHTML = '';
     
-    tasks.forEach((task) => {
+taskListContainer.innerHTML = '';
+
+const searchText = (taskSearchInput?.value || '')
+    .trim()
+    .toLowerCase();
+
+const categoryFilter = taskCategoryFilter?.value || 'all';
+const statusFilter = taskStatusFilter?.value || 'all';
+
+const filteredTasks = tasks.filter((task) => {
+    const nameMatches = task.name
+        .toLowerCase()
+        .includes(searchText);
+
+    const categoryMatches =
+        categoryFilter === 'all' ||
+        task.category === categoryFilter;
+
+    const statusMatches =
+        statusFilter === 'all' ||
+        (statusFilter === 'not-started' && !task.started) ||
+        (statusFilter === 'started' && task.started) ||
+        (statusFilter === 'break' && task.breakTaken) ||
+        (statusFilter === 'finished' && task.finished);
+
+    return nameMatches && categoryMatches && statusMatches;
+});
+
+filteredTasks.forEach((task) => {
+
         const tr = document.createElement('tr');
         
         tr.innerHTML = `
@@ -544,10 +576,28 @@ function renderTasks() {
         `;
         taskListContainer.appendChild(tr);
     });
+    
+if (filteredTasks.length === 0) {
+    const emptyRow = document.createElement('tr');
+
+    emptyRow.innerHTML = `
+        <td colspan="6" class="empty-state">
+            No matching habits found.
+        </td>
+    `;
+
+    taskListContainer.appendChild(emptyRow);
+}
 
     saveTasksToStorage();
     updateDashboardMetrics();
 }
+
+taskSearchInput?.addEventListener('input', renderTasks);
+
+taskCategoryFilter?.addEventListener('change', renderTasks);
+
+taskStatusFilter?.addEventListener('change', renderTasks);
 
 function handleAddTask() {
     if (taskInput && taskInput.value.trim() !== '') {

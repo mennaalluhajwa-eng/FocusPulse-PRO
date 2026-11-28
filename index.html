@@ -286,6 +286,42 @@
                             <button id="add-task-btn" class="primary-action-btn"><i class="fa-solid fa-plus"></i> Add Habit</button>
                         </div>
                         
+                        
+<!-- Search and Filters -->
+<div class="task-filters">
+    <input
+        type="search"
+        id="task-search"
+        class="glass-input"
+        placeholder="Search habits by name..."
+        aria-label="Search habits by name"
+    >
+
+    <select
+        id="filter-category"
+        class="glass-input"
+        aria-label="Filter habits by category"
+    >
+        <option value="all">All Categories</option>
+        <option value="Learning">Learning</option>
+        <option value="Coding">Coding</option>
+        <option value="Health">Health</option>
+        <option value="Mindfulness">Mindfulness</option>
+    </select>
+
+    <select
+        id="filter-status"
+        class="glass-input"
+        aria-label="Filter habits by status"
+    >
+        <option value="all">All Statuses</option>
+        <option value="not-started">Not Started</option>
+        <option value="started">Started</option>
+        <option value="break">On Break</option>
+        <option value="finished">Completed</option>
+    </select>
+</div>
+
                         <div class="table-container">
                             <table class="data-table">
                                 <thead>
